@@ -104,7 +104,7 @@
           <div class="stats" aria-label="ゲームのルール">
             <div class="stat"><strong>05</strong><small>QUESTIONS</small></div>
             <div class="stat"><strong>100</strong><small>MAX SCORE</small></div>
-            <div class="stat"><strong>15</strong><small>QUESTION BANK</small></div>
+            <div class="stat"><strong>150</strong><small>QUESTION BANK</small></div>
           </div>
           <p class="genre-label">出題ジャンル</p>
           <div class="genres"><span class="genre-chip">ストラテジ系</span><span class="genre-chip">マネジメント系</span><span class="genre-chip">テクノロジ系</span></div>
@@ -158,7 +158,73 @@
       { genre: "テクノロジ系", question: "複数のコンピュータをつなぎ、データをやり取りできるようにした仕組みは何ですか？", choices: ["ネットワーク", "データベース", "アルゴリズム", "インターフェース"], answer: 0, explanation: "ネットワークは、コンピュータなどを接続して情報を交換する仕組みです。" },
       { genre: "テクノロジ系", question: "CPUが一度に処理できるデータの幅を表すものはどれですか？", choices: ["ビット幅", "画素数", "通信速度", "記憶容量"], answer: 0, explanation: "ビット幅は、CPUが一度に扱えるデータ量を示します。" }
     ];
+    // 過去問で頻出する用語・考え方をもとにした追加問題の素材。
+    // 各テーマを3つの聞き方に展開し、既存15問と合わせて150問にします。
+    const pastTopics = [
+      ["ストラテジ系","4P分析","製品・価格・流通・販売促進の観点からマーケティング施策を整理します。", "製品、価格、流通、販売促進を組み合わせて検討するマーケティング手法はどれですか？"],
+      ["ストラテジ系","顧客関係管理（CRM）","顧客情報を一元管理し、顧客との関係を維持・強化する考え方です。", "顧客の購買履歴や問い合わせを管理し、継続的な関係づくりに役立てる仕組みはどれですか？"],
+      ["ストラテジ系","BPR","業務の目的から見直し、業務プロセスを抜本的に再設計することです。", "既存業務を前提に小さく改善するのではなく、業務全体を根本から再設計する取り組みはどれですか？"],
+      ["ストラテジ系","ROI","投資額に対してどれだけ利益を得られたかを示す指標です。", "システム投資の費用に対する利益の割合を評価する指標はどれですか？"],
+      ["ストラテジ系","ROE","株主資本に対する当期純利益の割合を示す経営指標です。", "株主が出資した資本を使って、企業がどれだけ利益を上げたかを表す指標はどれですか？"],
+      ["ストラテジ系","損益分岐点","売上高と総費用が等しくなり、利益がゼロとなる売上高です。", "売上高と費用が等しくなり、利益も損失も発生しない点はどれですか？"],
+      ["ストラテジ系","減価償却","固定資産の取得費用を、使用する期間に配分して費用計上する会計処理です。", "購入した機械の費用を耐用年数にわたって分けて計上する処理はどれですか？"],
+      ["ストラテジ系","知的財産権","発明や著作物など、人の創造的活動から生じた財産上の権利の総称です。", "発明や著作物などの創作物を保護する権利の総称はどれですか？"],
+      ["ストラテジ系","著作権","小説・音楽・プログラムなどの著作物を創作した人に認められる権利です。", "創作したプログラムや文章を保護する権利はどれですか？"],
+      ["ストラテジ系","特許権","新規性や進歩性のある発明を一定期間保護する権利です。", "技術的な発明を一定期間独占的に実施できる権利はどれですか？"],
+      ["ストラテジ系","個人情報保護法","個人情報の適正な取扱いと、個人の権利利益の保護を定める法律です。", "事業者による個人情報の取扱いや安全管理について定める法律はどれですか？"],
+      ["ストラテジ系","コンプライアンス","法令や社内規則、社会規範を守って企業活動を行うことです。", "企業が法令や社会規範を守って事業を行う姿勢はどれですか？"],
+      ["ストラテジ系","BCP","災害や事故が起きても重要業務を継続し、早期復旧するための計画です。", "大規模災害時にも重要業務を続けるため、事前に策定する計画はどれですか？"],
+      ["ストラテジ系","KPI","目標の達成状況を評価するために設定する重要な業績評価指標です。", "目標達成に向けた進捗を測定するために設定する指標はどれですか？"],
+      ["マネジメント系","アジャイル開発","短い開発サイクルを繰り返し、利用者の feedback を取り入れて開発する手法です。", "短期間の開発と評価を繰り返し、変化する要求に対応する開発手法はどれですか？"],
+      ["マネジメント系","スクラム","役割やイベントを定め、短い期間の反復で開発するアジャイルの枠組みです。", "スプリントと呼ぶ短期間の反復で開発を進めるアジャイルの枠組みはどれですか？"],
+      ["マネジメント系","クリティカルパス","プロジェクトの最短完了期間を決める、遅延できない作業経路です。", "遅れるとプロジェクト全体の完了日も遅れる作業の連なりはどれですか？"],
+      ["マネジメント系","PERT図","作業の順序や依存関係をネットワーク図で表し、日程を分析する手法です。", "作業間の依存関係を矢印などで表して日程を分析する手法はどれですか？"],
+      ["マネジメント系","リスク管理","不確実な事象を特定・分析し、対応策を計画して監視する活動です。", "プロジェクトに影響する不確実な事象を洗い出し、対応を準備する活動はどれですか？"],
+      ["マネジメント系","変更管理","システムやサービスへの変更を評価・承認し、記録して安全に実施する管理です。", "稼働中のシステム変更を影響評価・承認のうえで管理するプロセスはどれですか？"],
+      ["マネジメント系","構成管理","システムを構成する要素とその関係、変更履歴を管理する活動です。", "サーバやソフトウェアの構成情報と変更履歴を正確に保つ活動はどれですか？"],
+      ["マネジメント系","サービスデスク","利用者からの問い合わせや障害連絡を一元的に受け付ける窓口です。", "利用者からのITに関する問い合わせを一元受付する窓口はどれですか？"],
+      ["マネジメント系","ITサービスマネジメント","ITサービスの計画・提供・改善を、利用者の価値に基づいて管理することです。", "ITサービスの品質や提供体制を継続的に管理する活動はどれですか？"],
+      ["マネジメント系","内部監査","組織内の独立した立場から、業務や統制が適切かを評価する活動です。", "組織内の業務が規程や統制に沿っているかを独立した立場で調べる活動はどれですか？"],
+      ["テクノロジ系","IoT","センサーなどを備えた物理的なモノをネットワークにつなぐ仕組みです。", "工場の機械や家電をインターネットにつなぎ、データを収集する考え方はどれですか？"],
+      ["テクノロジ系","人工知能（AI）","人間の知的な判断や認識などをコンピュータで実現する技術の総称です。", "画像認識や文章生成など、人間の知的作業をコンピュータで実現する技術はどれですか？"],
+      ["テクノロジ系","機械学習","データから規則やパターンを学習し、予測や分類に利用するAIの手法です。", "明示的なルールを全て記述せず、データからパターンを学ばせる手法はどれですか？"],
+      ["テクノロジ系","RPA","定型的なパソコン操作をソフトウェアロボットで自動化する仕組みです。", "定型的な入力や転記などの事務作業をソフトウェアで自動化する技術はどれですか？"],
+      ["テクノロジ系","クラウドコンピューティング","ネットワーク経由で、必要な計算資源やソフトウェアを利用する形態です。", "自社で機器を保有せず、ネットワーク経由でサーバやソフトウェアを使う形態はどれですか？"],
+      ["テクノロジ系","SaaS","完成したソフトウェアの機能を、ネットワーク経由で利用するサービス形態です。", "利用者がブラウザなどから完成済みの業務ソフトを利用するクラウド形態はどれですか？"],
+      ["テクノロジ系","PaaS","アプリケーションを開発・実行するための基盤を提供するクラウド形態です。", "利用者にアプリケーションの開発・実行環境を提供するクラウド形態はどれですか？"],
+      ["テクノロジ系","IaaS","仮想サーバやストレージなどのITインフラを提供するクラウド形態です。", "仮想サーバやネットワークなどの基盤資源を提供するクラウド形態はどれですか？"],
+      ["テクノロジ系","API","ソフトウェア同士が機能やデータをやり取りするための接続仕様です。", "他のサービスの機能を決められた方法で呼び出すためのインターフェースはどれですか？"],
+      ["テクノロジ系","SQL","リレーショナルデータベースのデータを定義・操作するための言語です。", "データベースから条件に合う行を検索する際に使う言語はどれですか？"],
+      ["テクノロジ系","データベース正規化","データの重複や更新時の不整合を減らすため、表の構造を整理することです。", "データの重複を抑え、追加・更新・削除時の矛盾を防ぐ表設計はどれですか？"],
+      ["テクノロジ系","主キー","表の各行を一意に識別するための列または列の組合せです。", "データベースの表で、各レコードを重複なく特定する項目はどれですか？"],
+      ["テクノロジ系","DNS","ドメイン名とIPアドレスを対応付けて名前解決する仕組みです。", "Webサイトのドメイン名から接続先のIPアドレスを調べる仕組みはどれですか？"],
+      ["テクノロジ系","DHCP","ネットワーク接続機器にIPアドレスなどの設定を自動配布する仕組みです。", "端末にIPアドレスを自動的に割り当てるプロトコルはどれですか？"],
+      ["テクノロジ系","ファイアウォール","通信ルールに基づいてネットワーク間の通信を許可または遮断する仕組みです。", "あらかじめ定めたルールで不正なネットワーク通信を遮断する仕組みはどれですか？"],
+      ["テクノロジ系","多要素認証","異なる種類の要素を複数組み合わせて利用者を認証する方式です。", "パスワードと指紋など、異なる種類の要素を組み合わせる認証方式はどれですか？"],
+      ["テクノロジ系","公開鍵暗号方式","公開鍵と秘密鍵の対を使い、暗号化や電子署名を行う方式です。", "公開鍵で暗号化し、対応する秘密鍵で復号する暗号方式はどれですか？"],
+      ["テクノロジ系","ハッシュ関数","入力データから固定長の値を計算し、元のデータの照合などに使う関数です。", "パスワードの保存やファイル改ざん検知に使われる、一方向の固定長値を計算する関数はどれですか？"],
+      ["テクノロジ系","デジタル署名","秘密鍵で作成した値を公開鍵で検証し、送信者と改ざんの有無を確認する技術です。", "文書の作成者確認と、署名後に内容が改ざんされていないことの確認に使う技術はどれですか？"],
+      ["テクノロジ系","ランサムウェア","データを暗号化するなどして利用不能にし、身代金を要求するマルウェアです。", "ファイルを暗号化して使えなくし、復旧と引き換えに金銭を要求するマルウェアはどれですか？"],
+      ["テクノロジ系","フィッシング","偽のメールやWebサイトで利用者をだまし、認証情報などを盗む手口です。", "金融機関を装う偽サイトへ誘導してIDやパスワードを入力させる攻撃はどれですか？"]
+    ];
+    const topicTerms = pastTopics.map((topic) => topic[1]);
+    const generatedQuestions = pastTopics.flatMap((topic, topicIndex) => {
+      const [genre, term, explanation, scenario] = topic;
+      const distractors = topicTerms.filter((candidate) => candidate !== term);
+      return [0, 1, 2].map((variant) => {
+        const choices = [term, ...distractors.slice((topicIndex * 7 + variant * 11) % distractors.length).concat(distractors).slice(0, 3)];
+        const shifted = choices.map((_, index) => choices[(index + topicIndex + variant) % choices.length]);
+        const answer = shifted.indexOf(term);
+        const prompt = variant === 0 ? `${explanation}該当する用語はどれですか？` : variant === 1 ? scenario : `「${term}」に関する説明として最も適切なものはどれですか？（${explanation}）`;
+        return { id: `past-${String(topicIndex * 3 + variant + 1).padStart(3, "0")}`, genre, question: prompt, choices: shifted, answer, explanation };
+      });
+    });
+    bank.forEach((item, index) => { item.id = `basic-${String(index + 1).padStart(3, "0")}`; });
+    bank.push(...generatedQuestions);
     const TOTAL = 5;
+    const HISTORY_KEY = "itPassportQuestionHistoryV1";
+    const WEIGHTS = [100, 70, 40, 20, 10, 5];
+    let history = loadHistory();
     const $ = (id) => document.getElementById(id);
     const screens = { home: $("home"), game: $("game"), result: $("result") };
     let round = [];
@@ -166,16 +232,72 @@
     let correct = 0;
     let answered = false;
 
+    function loadHistory() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "{}");
+        return saved && typeof saved === "object" ? saved : {};
+      } catch {
+        return {};
+      }
+    }
+    function saveHistory() {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); }
+      catch { /* プライベートブラウズ等で保存できなくてもクイズは続行します。 */ }
+    }
+    function questionWeight(item) {
+      const record = history[item.id];
+      if (!record) return 100; // 未回答問題は最優先の重み
+      if (record.incorrectCount > 0 && record.streak === 0) return 100;
+      return WEIGHTS[Math.min(record.streak || 0, WEIGHTS.length - 1)];
+    }
+    function weightedPick(items) {
+      const totalWeight = items.reduce((sum, item) => sum + questionWeight(item), 0);
+      let ticket = Math.random() * totalWeight;
+      for (const item of items) {
+        ticket -= questionWeight(item);
+        if (ticket < 0) return item;
+      }
+      return items[items.length - 1];
+    }
+    function weightedSample(items, count) {
+      const pool = [...items];
+      const selected = [];
+      while (selected.length < count && pool.length) {
+        const item = weightedPick(pool);
+        selected.push(item);
+        pool.splice(pool.indexOf(item), 1);
+      }
+      return selected;
+    }
+    function recordAnswer(item, isCorrect) {
+      const record = history[item.id] || { answeredCount: 0, correctCount: 0, incorrectCount: 0, streak: 0, lastAnsweredAt: null };
+      record.answeredCount++;
+      if (isCorrect) {
+        record.correctCount++;
+        record.streak++;
+      } else {
+        record.incorrectCount++;
+        record.streak = 0;
+      }
+      record.lastAnsweredAt = new Date().toISOString();
+      history[item.id] = record;
+      saveHistory();
+    }
+
     function showScreen(name) {
       Object.entries(screens).forEach(([key, section]) => { section.hidden = key !== name; });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function startQuiz() {
       const genres = ["ストラテジ系", "マネジメント系", "テクノロジ系"];
-      const shuffled = (items) => [...items].sort(() => Math.random() - 0.5);
-      const firstFromEachGenre = genres.map((genre) => shuffled(bank.filter((item) => item.genre === genre))[0]);
+      const firstFromEachGenre = genres.map((genre) => weightedSample(bank.filter((item) => item.genre === genre), 1)[0]);
       const remaining = bank.filter((item) => !firstFromEachGenre.includes(item));
-      round = shuffled([...firstFromEachGenre, ...shuffled(remaining).slice(0, TOTAL - genres.length)]);
+      round = [...firstFromEachGenre, ...weightedSample(remaining, TOTAL - genres.length)];
+      // ジャンルの偏りを防ぎつつ、選ばれた5問の順番もランダムにします。
+      for (let i = round.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [round[i], round[j]] = [round[j], round[i]];
+      }
       position = 0;
       correct = 0;
       showScreen("game");
@@ -221,6 +343,7 @@
       });
       const isCorrect = selected === item.answer;
       if (isCorrect) correct++;
+      recordAnswer(item, isCorrect);
       $("liveScore").innerHTML = `SCORE&nbsp; ${correct * 20}`;
       const feedback = $("feedback");
       feedback.replaceChildren();
